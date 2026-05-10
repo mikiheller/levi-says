@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Levi Says Prototype</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Levi Says AAC prototype">
+      <section class="message-bar" aria-label="Message bar">
+        <div class="message-voice">
+          <span class="voice-label">Levi says</span>
+          <div id="messageTokens" class="message-tokens" aria-live="polite"></div>
+        </div>
+        <div class="message-actions">
+          <button class="icon-button" id="undoButton" type="button" aria-label="Undo last word" title="Undo last word">↶</button>
+          <button class="icon-button" id="clearButton" type="button" aria-label="Clear message" title="Clear message">×</button>
+          <button class="speak-button" id="speakButton" type="button">Speak</button>
+        </div>
+      </section>
+
+      <section class="context-strip" id="contextStrip" aria-label="Context strip"></section>
+
+      <section class="main-panel" id="mainPanel" aria-live="polite"></section>
+
+      <nav class="bottom-nav" aria-label="Universal actions">
+        <button class="nav-button" data-nav="home" type="button"><span>⌂</span><strong>Home</strong></button>
+        <button class="nav-button" data-nav="back" type="button"><span>←</span><strong>Back</strong></button>
+        <button class="nav-button" data-nav="search" type="button"><span>⌕</span><strong>Search</strong></button>
+        <button class="nav-button" data-nav="keyboard" type="button"><span>⌨</span><strong>Keyboard</strong></button>
+        <button class="nav-button" data-nav="quick" type="button"><span>＋</span><strong>Quick</strong></button>
+        <button class="nav-button emergency" data-word="help" type="button"><span>!</span><strong>Help</strong></button>
+      </nav>
+
+      <button class="adult-corner" id="adultOpen" type="button" aria-label="Open adult drawer" title="Adult drawer">⚙</button>
+    </main>
+
+    <aside class="adult-drawer" id="adultDrawer" aria-label="Adult drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">Adult Tools</p>
+          <h2>Set the interaction</h2>
+        </div>
+        <button class="icon-button" id="adultClose" type="button" aria-label="Close adult drawer" title="Close">×</button>
+      </div>
+
+      <div class="tool-grid">
+        <button class="tool-button" data-mode="choice" type="button"><span>◧</span>Choices</button>
+        <button class="tool-button" data-mode="focus" type="button"><span>🔒</span>Focus Page</button>
+        <button class="tool-button" data-mode="schedule" type="button"><span>☑</span>Schedule</button>
+        <button class="tool-button" data-mode="aac" type="button"><span>▦</span>AAC Grid</button>
+        <button class="tool-button" data-mode="analytics" type="button"><span>▤</span>Analytics</button>
+        <button class="tool-button muted" type="button"><span>＋</span>Add Button</button>
+      </div>
+
+      <label class="quick-builder">
+        <span>Quick choices</span>
+        <input id="quickChoiceInput" type="text" value="book, puzzle, blocks" />
+      </label>
+
+      <div class="drawer-actions">
+        <button class="primary-action" id="showQuickChoices" type="button">Show Choices</button>
+        <button class="secondary-action" id="showYesNo" type="button">Ask Yes / No</button>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
